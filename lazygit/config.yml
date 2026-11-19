@@ -73,3 +73,14 @@ customCommands:
     command: >-
       git commit -m '{{.Form.Type}}{{ if .Form.Scope }}({{ .Form.Scope }}){{ end }}{{.Form.Breaking}}: {{.Form.Message}} {{if .Form.JiraTicket}}({{.Form.JiraTicket}}){{end}}'
     loadingText: "Creating conventional commit..."
+  - key: "Y"
+    context: "commits,subCommits"
+    description: "Copy commit(s) for cherry-pick -x"
+    command: 'echo "{{.SelectedCommitRange.From}}^..{{.SelectedCommitRange.To}}" > /tmp/lazygit_cherry_pick_range'
+    loadingText: "Copying commit range..."
+
+  - key: "X"
+    context: "commits,localBranches,status"
+    description: "Paste (cherry-pick -x) copied commit(s)"
+    command: "git cherry-pick -x $(cat /tmp/lazygit_cherry_pick_range)"
+    loadingText: "Cherry-picking with -x..."
