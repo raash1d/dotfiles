@@ -9,9 +9,6 @@ export PATH="/opt/local/bin:/opt/local/sbin:$PATH:$RUST_PATH:$GO_PATH"
 
 if [[ $(uname -o) == "Darwin" ]]; then
   HOMEBREW_PATH="/opt/homebrew/bin"
-  export PATH="$PATH::$HOMEBREW_PATH"
+  export PATH="$PATH:$HOMEBREW_PATH"
   export XDG_CONFIG_HOME="$HOME/.config"
 fi
-
-# zoxide: Print the matched directory before navigating to it when set to 1
-export _ZO_ECHO=1
